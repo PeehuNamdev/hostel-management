@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – HostelEase</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="HostelEase Logo" />
+        <div>Hostel<span>Ease</span></div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="#adminComplaintsSection">All Complaints</a>
+        <a href="#adminAnnouncementsSection">Announcements</a>
+        <a href="#adminFeedbackSection">Student Feedback</a>
+        <button type="button" class="nav-btn-outline" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content dashboard-page">
+    <div class="container">
+      <!-- Admin Welcome Banner -->
+      <section class="welcome-banner">
+        <div>
+          <h1>Admin / Warden Dashboard</h1>
+          <p>Signed in as <strong id="adminNameDisplay">Hostel Warden</strong> &bull; Manage complaints, feedback &amp; announcements</p>
+        </div>
+
+        <div class="quick-actions">
+          <a href="#adminComplaintsSection" class="btn btn-primary btn-sm">Review Complaints</a>
+          <a href="#adminAnnouncementsSection" class="btn btn-secondary btn-sm">Post Announcement</a>
+          <a href="#adminFeedbackSection" class="btn btn-secondary btn-sm">View Feedback</a>
+        </div>
+      </section>
+
+      <!-- Admin Statistics -->
+      <section class="stats-grid stats-grid-4" aria-label="Admin Overview Statistics">
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Total Complaints</span>
+            <strong id="adminTotalComplaints">0</strong>
+          </div>
+          <div class="stat-icon">&#128203;</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Pending Complaints</span>
+            <strong id="adminPendingComplaints">0</strong>
+          </div>
+          <div class="stat-icon">&#9203;</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Resolved Complaints</span>
+            <strong id="adminResolvedComplaints">0</strong>
+          </div>
+          <div class="stat-icon">&#9989;</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Student Feedback</span>
+            <strong id="adminTotalFeedback">0</strong>
+          </div>
+          <div class="stat-icon">&#11088;</div>
+        </div>
+      </section>
+
+      <!-- All Student Complaints -->
+      <section class="dashboard-section" id="adminComplaintsSection">
+        <div class="section-title-bar">
+          <h2>All Submitted Complaints</h2>
+          <div class="filter-group" id="adminFilterGroup">
+            <button type="button" class="filter-btn active" data-filter="All">All</button>
+            <button type="button" class="filter-btn" data-filter="Pending">Pending</button>
+            <button type="button" class="filter-btn" data-filter="Resolved">Resolved</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Student (Room)</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminComplaintsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Announcements Management -->
+      <section class="dashboard-section" id="adminAnnouncementsSection">
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="color: var(--navy); margin-bottom: 1rem;">Publish Announcement</h2>
+            <div id="announcementAlert" class="alert" role="alert"></div>
+
+            <form id="announcementForm" novalidate>
+              <div class="form-group">
+                <label for="announcementTitle">Announcement Title</label>
+                <input
+                  type="text"
+                  id="announcementTitle"
+                  class="form-control"
+                  placeholder="e.g., Water Tank Cleaning Schedule"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="announcementMessage">Message</label>
+                <textarea
+                  id="announcementMessage"
+                  class="form-control"
+                  placeholder="Write the announcement details for students..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Publish Announcement</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="section-title-bar">
+              <h2>Published Announcements</h2>
+            </div>
+            <div class="announcement-list" id="adminAnnouncementsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Food Feedback -->
+      <section class="dashboard-section" id="adminFeedbackSection">
+        <div class="section-title-bar">
+          <h2>&#11088; Student Food Feedback</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Room &amp; Block</th>
+                <th>Rating</th>
+                <th>Suggestions</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="adminFeedbackBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Complaint Details Modal -->
+  <div class="modal-overlay" id="complaintModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="modalComplaintTitle">
+      <div class="modal-header">
+        <h3 id="modalComplaintTitle">Complaint Details</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div id="modalBodyContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="modalCloseFooterBtn">Close</button>
+        <button type="button" class="btn btn-success btn-sm" id="modalResolveBtn">Mark as Resolved</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2026 HostelEase – Admin Control Panel.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

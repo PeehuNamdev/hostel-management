@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostelEase – Smart Hostel Life Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="HostelEase Logo" />
+        <div>Hostel<span>Ease</span></div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#complaints-info">Complaint System</a>
+        <a href="login.html" id="navLoginLink">Login</a>
+        <a href="register.html" class="nav-btn" id="navRegisterLink">Register</a>
+        <a href="student-dashboard.html" class="nav-btn" id="navDashboardLink" style="display: none;">Dashboard</a>
+        <button type="button" class="nav-btn-outline" id="navLogoutBtn" style="display: none;">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">&#127968; Smart Hostel Life Management System</span>
+          <h1>Your Hostel Life, Made Easier.</h1>
+          <p>
+            Manage daily hostel complaints, check mess menus, share food feedback,
+            stay updated with warden announcements, and explore campus hostel facilities
+            from one simple platform.
+          </p>
+          <div class="hero-actions">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="register.html" class="btn btn-secondary">Register</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Why Students Love HostelEase</h3>
+          <ul class="hero-highlights">
+            <li>&#9989; Quick online complaint submission with tracking IDs</li>
+            <li>&#128276; Instant warden announcements in one place</li>
+            <li>&#127869; Daily mess menu and 5-star food feedback</li>
+            <li>&#128736; Transparent status updates (Pending &rarr; Resolved)</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Hostel Facilities Overview -->
+    <section class="section" id="facilities">
+      <div class="container">
+        <div class="section-header">
+          <h2>Hostel Facilities Overview</h2>
+          <p>Essential student services designed to keep hostel living comfortable, safe, and productive.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-hover">
+            <div class="icon-box">&#128246;</div>
+            <h3>Wi-Fi</h3>
+            <p>High-speed campus wireless internet available across all hostel blocks for study and research.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#129530;</div>
+            <h3>Laundry</h3>
+            <p>Dedicated washing machine rooms and scheduled laundry collection services on alternate days.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#128167;</div>
+            <h3>Drinking Water</h3>
+            <p>RO purified cool and normal drinking water dispensers installed on every floor.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#127973;</div>
+            <h3>Medical Assistance</h3>
+            <p>24/7 first-aid support, on-call campus nurse, and emergency ambulance coordination.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#128218;</div>
+            <h3>Study Room</h3>
+            <p>Quiet, well-lit reading halls with power sockets for late-night exam preparation.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#9917;</div>
+            <h3>Sports Facilities</h3>
+            <p>Indoor table tennis, chess, carrom, and outdoor badminton and basketball courts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complaint System Information -->
+    <section class="section section-white" id="complaints-info">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simple &amp; Fast Complaint System</h2>
+          <p>Report maintenance or mess issues in seconds and track resolution progress online.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-badge">Step 1</span>
+            <h3>Submit Your Issue</h3>
+            <p>Log in to your student dashboard, choose a category, and describe the issue clearly.</p>
+          </article>
+
+          <article class="card">
+            <span class="step-badge">Step 2</span>
+            <h3>Get a Unique ID</h3>
+            <p>HostelEase automatically generates a complaint ID (e.g., HE-1001) with Pending status.</p>
+          </article>
+
+          <article class="card">
+            <span class="step-badge">Step 3</span>
+            <h3>Track Until Resolved</h3>
+            <p>The hostel admin reviews the request and updates the status to Resolved once fixed.</p>
+          </article>
+        </div>
+
+        <div class="category-pills">
+          <span class="pill">&#9889; Electricity</span>
+          <span class="pill">&#128688; Water supply</span>
+          <span class="pill">&#129529; Cleaning</span>
+          <span class="pill">&#127858; Food quality</span>
+          <span class="pill">&#128246; Wi-Fi</span>
+          <span class="pill">&#128221; Other</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>HostelEase</h3>
+          <p>
+            A smart, beginner-friendly hostel life management platform built to simplify student
+            complaints, mess feedback, and hostel announcements.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Student / Admin Login</a></li>
+            <li><a href="register.html">Student Registration</a></li>
+            <li><a href="#facilities">Hostel Facilities</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Information</h4>
+          <p>&#128231; Email: warden.office@hostelease.edu</p>
+          <p>&#128222; Helpline: +91 98765 43210</p>
+          <p>&#128205; Block A Warden Office, College Campus</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 HostelEase – Smart Hostel Life Management System. College Project Demo.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

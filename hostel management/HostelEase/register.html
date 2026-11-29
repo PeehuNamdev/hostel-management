@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – HostelEase</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="HostelEase Logo" />
+        <div>Hostel<span>Ease</span></div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="index.html#facilities">Facilities</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="nav-btn active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content auth-wrapper">
+    <div class="container" style="display: flex; justify-content: center;">
+      <section class="auth-card">
+        <div class="auth-header">
+          <h1>Student Registration</h1>
+          <p>Create your HostelEase student account</p>
+        </div>
+
+        <div id="registerAlert" class="alert" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="regName">Student Name</label>
+            <input
+              type="text"
+              id="regName"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input
+              type="email"
+              id="regEmail"
+              class="form-control"
+              placeholder="e.g., student@college.edu"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input
+              type="password"
+              id="regPassword"
+              class="form-control"
+              placeholder="Minimum 6 characters"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regRoom">Room Number</label>
+              <input
+                type="text"
+                id="regRoom"
+                class="form-control"
+                placeholder="e.g., 204"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regBlock">Hostel Block</label>
+              <select id="regBlock" class="form-control" required>
+                <option value="">Select Block</option>
+                <option value="Block A">Block A</option>
+                <option value="Block B">Block B</option>
+                <option value="Block C">Block C</option>
+                <option value="Block D">Block D</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <p class="auth-footer">
+          Already registered? <a href="login.html">Login here</a>
+        </p>
+
+        <p class="disclaimer-note">
+          Note: Account details are saved locally in browser LocalStorage for demo purposes only.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2026 HostelEase – Smart Hostel Life Management System.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

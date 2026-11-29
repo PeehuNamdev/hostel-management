@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard – HostelEase</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="HostelEase Logo" />
+        <div>Hostel<span>Ease</span></div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="#complaintsSection">Complaints</a>
+        <a href="#messSection">Mess Menu</a>
+        <a href="#facilitiesSection">Facilities</a>
+        <button type="button" class="nav-btn-outline" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content dashboard-page">
+    <div class="container">
+      <!-- Welcome Banner & Quick Actions -->
+      <section class="welcome-banner">
+        <div>
+          <h1>Hello, <span id="studentNameDisplay">Student</span>!</h1>
+          <p id="studentInfoDisplay">Room -- | Block --</p>
+        </div>
+
+        <div class="quick-actions">
+          <a href="#complaintFormSection" class="btn btn-primary btn-sm">+ Submit Complaint</a>
+          <a href="#messSection" class="btn btn-secondary btn-sm">Mess Menu</a>
+          <a href="#feedbackSection" class="btn btn-secondary btn-sm">Food Feedback</a>
+          <a href="#facilitiesSection" class="btn btn-secondary btn-sm">Facilities</a>
+        </div>
+      </section>
+
+      <!-- Complaint Summary Statistics -->
+      <section class="stats-grid" aria-label="Complaint Statistics">
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Total Complaints</span>
+            <strong id="totalComplaintsCount">0</strong>
+          </div>
+          <div class="stat-icon">&#128203;</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Pending Complaints</span>
+            <strong id="pendingComplaintsCount">0</strong>
+          </div>
+          <div class="stat-icon">&#9203;</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <span>Resolved Complaints</span>
+            <strong id="resolvedComplaintsCount">0</strong>
+          </div>
+          <div class="stat-icon">&#9989;</div>
+        </div>
+      </section>
+
+      <!-- Recent Announcements -->
+      <section class="dashboard-section" id="announcementsSection">
+        <div class="section-title-bar">
+          <h2>&#128226; Recent Announcements</h2>
+        </div>
+        <div class="announcement-list" id="studentAnnouncementsList"></div>
+      </section>
+
+      <!-- Complaint Submission + My Complaints -->
+      <section class="dashboard-section" id="complaintsSection">
+        <div class="grid-2">
+          <!-- Submit Complaint Form -->
+          <div class="card" id="complaintFormSection">
+            <h2 style="color: var(--navy); margin-bottom: 1rem;">Submit a Complaint</h2>
+            <div id="complaintAlert" class="alert" role="alert"></div>
+
+            <form id="complaintForm" novalidate>
+              <div class="form-group">
+                <label for="complaintTitle">Complaint Title</label>
+                <input
+                  type="text"
+                  id="complaintTitle"
+                  class="form-control"
+                  placeholder="e.g., Fan not working in room"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="complaintCategory">Category</label>
+                <select id="complaintCategory" class="form-control" required>
+                  <option value="">Select Category</option>
+                  <option value="Electricity">Electricity</option>
+                  <option value="Water supply">Water supply</option>
+                  <option value="Cleaning">Cleaning</option>
+                  <option value="Food quality">Food quality</option>
+                  <option value="Wi-Fi">Wi-Fi</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="complaintDescription">Description</label>
+                <textarea
+                  id="complaintDescription"
+                  class="form-control"
+                  placeholder="Describe the issue clearly so the hostel staff can resolve it quickly..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Submit Complaint</button>
+            </form>
+          </div>
+
+          <!-- Submitted Complaints List -->
+          <div>
+            <div class="section-title-bar">
+              <h2>My Submitted Complaints</h2>
+              <div class="filter-group" id="complaintFilterGroup">
+                <button type="button" class="filter-btn active" data-filter="All">All</button>
+                <button type="button" class="filter-btn" data-filter="Pending">Pending</button>
+                <button type="button" class="filter-btn" data-filter="Resolved">Resolved</button>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title &amp; Details</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="studentComplaintsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daily Mess Information & Food Feedback -->
+      <section class="dashboard-section" id="messSection">
+        <div class="section-title-bar">
+          <h2>&#127869; Daily Mess Menu</h2>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 2rem;">
+          <article class="card mess-card">
+            <h3>Breakfast</h3>
+            <span class="mess-time">7:30 AM – 9:30 AM</span>
+            <ul class="mess-items">
+              <li>&bull; Aloo Paratha &amp; Curd</li>
+              <li>&bull; Poha / Bread Butter</li>
+              <li>&bull; Boiled Eggs / Banana</li>
+              <li>&bull; Tea &amp; Milk</li>
+            </ul>
+          </article>
+
+          <article class="card mess-card">
+            <h3>Lunch</h3>
+            <span class="mess-time">12:30 PM – 2:30 PM</span>
+            <ul class="mess-items">
+              <li>&bull; Steamed Rice &amp; Roti</li>
+              <li>&bull; Dal Tadka</li>
+              <li>&bull; Mix Veg / Paneer Curry</li>
+              <li>&bull; Salad &amp; Buttermilk</li>
+            </ul>
+          </article>
+
+          <article class="card mess-card">
+            <h3>Snacks</h3>
+            <span class="mess-time">5:00 PM – 6:00 PM</span>
+            <ul class="mess-items">
+              <li>&bull; Samosa / Veg Sandwich</li>
+              <li>&bull; Biscuits</li>
+              <li>&bull; Masala Tea / Coffee</li>
+            </ul>
+          </article>
+
+          <article class="card mess-card">
+            <h3>Dinner</h3>
+            <span class="mess-time">7:45 PM – 9:45 PM</span>
+            <ul class="mess-items">
+              <li>&bull; Chapati &amp; Jeera Rice</li>
+              <li>&bull; Rajma / Chana Masala</li>
+              <li>&bull; Seasonal Sabzi</li>
+              <li>&bull; Gulab Jamun (Sweet)</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Food Feedback Form -->
+        <div class="grid-2" id="feedbackSection">
+          <div class="card">
+            <h3 style="margin-bottom: 0.75rem;">Submit Food Feedback</h3>
+            <div id="feedbackAlert" class="alert" role="alert"></div>
+
+            <form id="feedbackForm" novalidate>
+              <div class="form-group">
+                <label>Rate Today's Mess Food (1–5 Stars)</label>
+                <div class="star-rating" id="starRatingContainer" aria-label="Star Rating">
+                  <button type="button" class="star-btn" data-value="1" aria-label="1 star">&#9733;</button>
+                  <button type="button" class="star-btn" data-value="2" aria-label="2 stars">&#9733;</button>
+                  <button type="button" class="star-btn" data-value="3" aria-label="3 stars">&#9733;</button>
+                  <button type="button" class="star-btn" data-value="4" aria-label="4 stars">&#9733;</button>
+                  <button type="button" class="star-btn" data-value="5" aria-label="5 stars">&#9733;</button>
+                </div>
+                <input type="hidden" id="feedbackRating" value="0" />
+                <small id="ratingLabel" style="color: var(--text-muted);">Select a rating from 1 to 5 stars</small>
+              </div>
+
+              <div class="form-group">
+                <label for="feedbackSuggestions">Suggestions</label>
+                <textarea
+                  id="feedbackSuggestions"
+                  class="form-control"
+                  placeholder="Share your feedback or suggestions for the mess committee..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Submit Feedback</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 0.75rem;">Your Recent Feedback</h3>
+            <div id="studentFeedbackList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hostel Facilities -->
+      <section class="dashboard-section" id="facilitiesSection">
+        <div class="section-title-bar">
+          <h2>&#127970; Hostel Facilities</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-hover">
+            <div class="icon-box">&#128246;</div>
+            <h3>Wi-Fi</h3>
+            <p>24/7 high-speed campus Wi-Fi in all rooms and corridors. Use your student roll ID to connect.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#129530;</div>
+            <h3>Laundry</h3>
+            <p>Washing machines on the ground floor and scheduled ironing service from 8:00 AM to 8:00 PM.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#128167;</div>
+            <h3>Drinking Water</h3>
+            <p>RO + UV water coolers installed on every floor, serviced weekly for safe drinking water.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#127973;</div>
+            <h3>Medical Assistance</h3>
+            <p>First-aid kit at the warden desk and 24/7 campus clinic support for medical emergencies.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#128218;</div>
+            <h3>Study Room</h3>
+            <p>Air-conditioned silent study room open until 1:00 AM daily with dedicated charging points.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">&#9917;</div>
+            <h3>Sports Facilities</h3>
+            <p>Badminton court, table tennis room, carrom, and chess boards available from 4:00 PM to 9:00 PM.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2026 HostelEase – Student Portal | Helpline: +91 98765 43210
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>
